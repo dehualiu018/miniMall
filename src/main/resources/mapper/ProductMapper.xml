@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.minimall.mapper.ProductMapper">
+
+    <select id="selectAvailableProducts" resultType="com.example.minimall.entity.Product">
+        select id, name, description, price, stock, status, created_at, updated_at
+        from mall_product
+        where status = 1
+        order by id desc
+    </select>
+
+    <select id="selectById" resultType="com.example.minimall.entity.Product">
+        select id, name, description, price, stock, status, created_at, updated_at
+        from mall_product
+        where id = #{id}
+    </select>
+
+    <update id="deductStock">
+        update mall_product
+        set stock = stock - #{quantity}
+        where id = #{id}
+          and status = 1
+          and stock >= #{quantity}
+    </update>
+</mapper>

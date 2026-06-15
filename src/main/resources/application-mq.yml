@@ -1,0 +1,8 @@
+mall:
+  mq:
+    enabled: true
+
+rocketmq:
+  name-server: localhost:9876
+  producer:
+    group: mini_mall_order_producer_group
