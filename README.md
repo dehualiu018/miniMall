@@ -37,28 +37,21 @@
 - Element Plus
 
 ## 用到的知识点
-
+| 知识点 | 说明 |
 | --- | --- |
 | MVC |`controller`、`service`、`mapper` 分层，接口入口在 `UserController`、`ProductController`、`OrderController` |
 | 依赖注入 | 使用Spring Bean管理对象，并通过Lombok的`@RequiredArgsConstructor`做构造器注入 |
-| 事务 | `OrderService#createOrder` 使用 `@Transactional`，下单时扣库存、创建订单、创建订单明细在同一个事务中完成 |
-| AOP | `ControllerLogAspect` 使用 `@Around` 统计 Controller 接口耗时 |
-| 拦截器 | `UserContextInterceptor` 拦截 `/api/orders/**`，校验请求头`X-User-Id` |
-
-| --- | --- |
-| 基本SQL| 包含 `select`、`insert`、`update` 等 SQL |
+| 事务 |`OrderService#createOrder`使用 `@Transactional`，下单时扣库存、创建订单、创建订单明细在同一个事务中完成 |
+| AOP | `ControllerLogAspect` 使用 `@Around` 统计Controller接口耗时 |
+| 拦截器 | `UserContextInterceptor`拦截`/api/orders/**`，校验请求头`X-User-Id` |
+| 基本SQL| 包含`select`、`insert`、`update`等SQL |
 | 索引 | `schema.sql` 中创建了手机号唯一索引、商品状态索引、订单用户索引、订单号唯一索引 |
 | 事务概念 | 下单流程使用数据库事务保证库存、订单、订单明细数据一致 |
-
-| --- | --- |
 | Redis 数据结构 | 使用String类型保存商品详情缓存和分布式锁key |
 | 分布式锁 | `RedisLockService`使用`setIfAbsent`实现下单锁，避免同一用户对同一商品重复并发下单 |
-
-| --- | --- |
 | MQ | 使用Topic、Tag、Producer、Consumer完成订单消息流转 |
 | 生产者 | `OrderEventProducer`在订单创建成功后发送订单创建消息 |
 | 消费者 | `OrderEventConsumer`监听订单消息并打印处理日志 |
-
 
 
 ## 项目结构
